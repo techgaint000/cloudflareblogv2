@@ -21,6 +21,7 @@ import {
   buildOutlinePrompt,
 } from "./ai/prompts.js";
 import {
+  countWords,
   FrontmatterSchema,
   runQualityGate,
   stripStockCliches,
@@ -321,6 +322,7 @@ async function runPipeline(): Promise<void> {
     providerUsed = outlineRes.provider;
 
     const cleanedJson = extractJsonObject(outlineRes.text);
+    console.log(`[pipeline] Outline ready via ${outlineRes.provider} (${outlineRes.model})`);
     outline = OutlineSchema.parse(JSON.parse(cleanedJson));
 
     const draftPrompt = buildDraftPrompt(
@@ -333,14 +335,29 @@ async function runPipeline(): Promise<void> {
       ...draftPrompt,
       temperature: 0.55,
     });
-    providerUsed = draftRes.provider;
+    providerUsed = `${draftRes.provider} (${draftRes.model})`;
+    const draftClean = stripStockCliches(draftRes.text);
+    const draftWords = countWords(draftClean);
+    console.log(`[pipeline] Draft ready via ${providerUsed} (${draftWords} words)`);
 
     const humanizerPrompt = buildHumanizerPrompt(draftRes.text, brand);
     const humanizedRes = await generateWithFallback({
       ...humanizerPrompt,
       temperature: 0.4,
     });
-    bodyMarkdown = stripStockCliches(humanizedRes.text);
+    const humanizedClean = stripStockCliches(humanizedRes.text);
+    const humanizedWords = countWords(humanizedClean);
+    console.log(`[pipeline] Humanized ready via ${humanizedRes.provider} (${humanizedRes.model}) (${humanizedWords} words)`);
+
+    // Guard against over-eager summarization in the humanizer pass.
+    if (humanizedWords < 900 && draftWords >= humanizedWords) {
+      console.warn(
+        `[pipeline] Humanizer shortened draft (${humanizedWords} < ${draftWords} words); keeping fuller draft.`
+      );
+      bodyMarkdown = draftClean;
+    } else {
+      bodyMarkdown = humanizedClean;
+    }
   }
 
   // 3. Inject internal links & evaluate affiliates

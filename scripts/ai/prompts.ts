@@ -67,7 +67,7 @@ export function buildDraftPrompt(
     `You are a practical systems engineer writing for ${brand.siteName}.`,
     `Tone:\n- ${brand.tone.join("\n- ")}`,
     "Write strictly in Markdown body only (NO YAML frontmatter, NO H1 title — the page renders H1 separately).",
-    "Target 1,100 to 1,650 words. Use H2/H3 headings, short 2-3 sentence paragraphs, concrete code/YAML blocks when applicable, and at least one Markdown table when comparing options or specs.",
+    "Target 1,250 to 1,650 words total across 7-8 H2 sections (aim for 150-220 words per section). Never write a brief summary or skip sections. Use H2/H3 headings, short 2-3 sentence paragraphs, concrete code/YAML blocks when applicable, and at least one Markdown table when comparing options or specs.",
     "Strictly forbid fabricating benchmarks, pricing, user counts, or undocumented features. If a fact is unavailable in the source notes, state what to verify in the official repo.",
     `NEVER copy sentences verbatim from the source notes; synthesize completely in your own words. NEVER use these clichés: ${brand.bannedCliches.join(", ")}.`,
   ].join("\n");
@@ -99,7 +99,7 @@ export function buildHumanizerPrompt(
     `- Eliminate every banned cliché: ${brand.bannedCliches.join(", ")}.`,
     "- Break any paragraph longer than 3 sentences.",
     "- Preserve all factual numbers, licenses, code snippets, Markdown tables, and headings accurately.",
-    "- Keep word count between 1,050 and 1,750 words.",
+    "- Do NOT summarize or shorten the article — preserve every section, table, and code snippet at full length (1,150 to 1,750 words).",
     "- Return ONLY the polished Markdown body (no commentary, no frontmatter, no H1).",
   ].join("\n");
 

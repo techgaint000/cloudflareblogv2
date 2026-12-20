@@ -47,7 +47,7 @@ async function callGeminiModel(
       contents: [{ role: "user", parts: [{ text: req.prompt }] }],
       generationConfig: {
         temperature: req.temperature ?? 0.5,
-        maxOutputTokens: req.maxTokens ?? 6144,
+        maxOutputTokens: req.maxTokens ?? 8192,
         ...(req.jsonMode ? { responseMimeType: "application/json" } : {}),
       },
     }),
