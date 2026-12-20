@@ -28,7 +28,9 @@ const LLM_RETRIES = 2;
 async function callGeminiModel(
   req: LLMRequest,
   model: string,
-  apiKey: string
+  apiKey: string,
+  timeoutMs = LLM_TIMEOUT_MS,
+  retries = LLM_RETRIES
 ): Promise<{ text: string; model: string }> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
@@ -36,8 +38,8 @@ async function callGeminiModel(
     candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
   }>(url, {
     method: "POST",
-    timeoutMs: LLM_TIMEOUT_MS,
-    retries: LLM_RETRIES,
+    timeoutMs,
+    retries,
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey,
@@ -66,14 +68,15 @@ async function callGemini(req: LLMRequest): Promise<{ text: string; model: strin
     process.env.GEMINI_FALLBACK_MODEL || DEFAULT_GEMINI_FALLBACK_MODEL;
 
   try {
-    return await callGeminiModel(req, primary, apiKey);
+    // Fast-fail primary on 503/timeout so fallback handles high-demand spikes quickly.
+    return await callGeminiModel(req, primary, apiKey, 35_000, 1);
   } catch (primaryErr) {
     console.warn(
       `[router] Gemini primary (${primary}) failed:`,
       primaryErr instanceof Error ? primaryErr.message : primaryErr
     );
     if (fallback === primary) throw primaryErr;
-    return await callGeminiModel(req, fallback, apiKey);
+    return await callGeminiModel(req, fallback, apiKey, LLM_TIMEOUT_MS, LLM_RETRIES);
   }
 }
 
