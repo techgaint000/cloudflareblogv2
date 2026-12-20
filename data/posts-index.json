@@ -1,5 +1,19 @@
 [
   {
+    "slug": "synaplan-vs-dify-ai-platform-comparison",
+    "title": "Synaplan vs Dify: Open-Source AI Platform Comparison",
+    "postType": "comparison",
+    "tags": [
+      "synaplan",
+      "self-hosted",
+      "docker",
+      "open-source"
+    ],
+    "canonicalSource": "https://github.com/metadist/synaplan",
+    "pubDatetime": "2026-12-20T12:15:25.526Z",
+    "summary": "Head-to-head comparison of Synaplan and standard LLM app builders. Compare license, setup, memory footprint, workflow differences, and features."
+  },
+  {
     "slug": "ollama-review-local-llm-8gb-vram",
     "title": "Ollama Review: Local LLM Serving Made Practical on 8GB VRAM",
     "postType": "review",
