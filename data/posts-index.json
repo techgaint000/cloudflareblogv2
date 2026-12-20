@@ -1,5 +1,19 @@
 [
   {
+    "slug": "self-host-nemochonk-nano-95b-docker-guide",
+    "title": "Self-Hosting NemoChonk-Nano-95B: Docker Setup & Specs",
+    "postType": "guide",
+    "tags": [
+      "vllm",
+      "docker",
+      "self-hosted",
+      "image-text-to-text"
+    ],
+    "canonicalSource": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "pubDatetime": "2026-12-20T13:20:41.982Z",
+    "summary": "Learn how to self-host the mistralai/NemoChonk-Nano-95B-A7B-Preview image-text-to-text model using Docker Compose with secure reverse proxy setup."
+  },
+  {
     "slug": "best-open-source-alternatives-commercial-ai-workspaces",
     "title": "Best Open-Source Alternatives to Commercial AI Workspaces",
     "postType": "alternatives",
