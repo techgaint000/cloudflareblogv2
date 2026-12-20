@@ -1,5 +1,19 @@
 [
   {
+    "slug": "best-open-source-alternatives-commercial-ai-workspaces",
+    "title": "Best Open-Source Alternatives to Commercial AI Workspaces",
+    "postType": "alternatives",
+    "tags": [
+      "self-hosted",
+      "open-source",
+      "ai-workspace",
+      "docker"
+    ],
+    "canonicalSource": "https://github.com/libre-webui/libre-webui",
+    "pubDatetime": "2026-12-20T13:06:11.259Z",
+    "summary": "Compare open-source self-hosted AI workspaces to paid SaaS tools. Evaluate Libre WebUI for local-first chat, private docs, and isolated tasks."
+  },
+  {
     "slug": "synaplan-vs-dify-ai-platform-comparison",
     "title": "Synaplan vs Dify: Open-Source AI Platform Comparison",
     "postType": "comparison",
