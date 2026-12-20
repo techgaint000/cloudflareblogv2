@@ -3,28 +3,32 @@
 > **Agent Instruction:** Read this file at the start of every session. Update "Current Status", "Verified Paths", and "Decision Log" after completing each phase in `docs/PLAN.md`.
 
 ## Current Status
-- **Active Phase:** Complete (Phases 0–6 Finished)
-- **Completed Phases:** Phase 0, Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, Phase 6
-- **Known Blockers:** None (live daily publishing requires configuring GitHub Secrets listed in `README.md`)
+- **Active Phase:** Production Live & Automated (Phases 0–6 Complete)
+- **Live Blog URL:** `https://openstacklab.pages.dev`
+- **Live Image CDN URL:** `https://openstacklab-images.pages.dev`
+- **GitHub Repository:** `https://github.com/techgaint000/cloudflareblogv2` (`main`)
+- **Latest Verified Pipeline Run:** Run #6 (`50623752442`) — all 13 steps passed in `1m 21s` (commit `0ca1bcb`)
+- **Live Posts:** 2 published (`ollama-review-local-llm-8gb-vram`, `synaplan-vs-dify-ai-platform-comparison` with `22.4 KB` WebP hero)
+- **Known Blockers:** None (optional: add real affiliate URLs to `config/affiliates.json`, `INDEXNOW_KEY`, `GROQ_API_KEY`, `WEBHOOK_URL`, and Google Search Console verification).
 
 ## Verified Workspace Paths
 - **Blog Content Directory:** `src/content/posts` (verified via `BLOG_PATH` in `src/content.config.ts`)
 - **Static Pages Content Directory:** `src/content/pages`
-- **Content Config File:** `src/content.config.ts`
-- **Astro Config File:** `astro.config.ts` (with `output: "static"`)
-- **AstroPaper Site Config:** `astro-paper.config.ts` (env-driven `SITE_URL`)
+- **Content Config File:** `src/content.config.ts` (uses `z.coerce.date()` and `z.url()`)
+- **Astro Config File:** `astro.config.ts` (`output: "static"`, sitemap excludes `/search/` and adds `<lastmod>` from post frontmatter)
+- **AstroPaper Site Config:** `astro-paper.config.ts` (env-driven `SITE_URL`, email `connectme9542@gmail.com`, GitHub social removed)
 - **Theme Tokens:** `src/styles/theme.css`
 - **Generated Media Output:** `media/YYYY/MM/<slug>.webp`
 - **Deduplication Index:** `data/posts-index.json`
 
 ## Architecture Decisions
-- **2026-12-20:** Chose static Astro (`satnaing/astro-paper` v7.2.1) + GitHub Actions + 2 Cloudflare Pages projects via Direct Upload to keep Cloudflare Worker usage at 0/day and avoid credit-card services (R2).
-- **2026-12-20:** Kept `SITE_URL` and `IMAGE_CDN_URL` 100% env-driven so the site deploys immediately on free `*.pages.dev` subdomains and upgrades to a custom domain with zero code changes.
-- **2026-12-20:** Locked niche to Open-Source, Self-Hosted & Local AI Software using GitHub, HN Algolia, and Hugging Face free APIs.
-- **2026-12-20:** Locked image generation to `@cf/black-forest-labs/flux-1-schnell` (Apache 2.0) with local SVG → `@resvg/resvg-js` → `sharp` WebP fallback (verified 17.6 KB 1200×630 WebP output).
-- **2026-12-20:** Kept one accurate seed post (`src/content/posts/sample-ollama-review.md`) indexed in `data/posts-index.json` so initial deploys have working Pagefind search, RSS, sitemap, ReviewBox, DisclosureBanner, AffiliateCard, SourceCitationBox, and AuthorCard without duplicate drafting.
+- **2026-12-20:** Static Astro (`satnaing/astro-paper` v7.2.1) + GitHub Actions + 2 Cloudflare Pages Direct Upload projects (`openstacklab`, `openstacklab-images`) under `tempwork7995@gmail.com` — zero Worker traffic, zero R2/D1/KV, no credit card.
+- **2026-12-20:** Switched default Gemini primary model to `gemini-3.5-flash-lite` (fast, reliable 2–5s responses without 429/503 spikes), fallback `gemini-3.8-flash` → Groq → Cloudflare Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`). API key passed via `x-goog-api-key` header.
+- **2026-12-20:** Guarded `AffiliateCard`, post page disclosure banner, and `matchAffiliatesByTags()` to suppress placeholder `example.com` / `*.example` URLs until real affiliate URLs are configured.
+- **2026-12-20:** Replaced floating mobile ToC FAB (`< 80rem`) with inline collapsible `<details>` block above `#article` to eliminate text overlap on narrow screens.
 
 ## Session Changelog
-- **2026-12-20:** Phase 0–1 complete: scaffolded AstroPaper v7, installed `zod`, `gray-matter`, `tsx`, `vitest`, `@resvg/resvg-js`, configured `output: "static"`, Inter/JetBrains Mono design tokens, extended Zod schema, built 6 editorial components, JSON-LD (`TechArticle`/`Review` + `BreadcrumbList`), 5 trust pages, and seed Ollama review. `typecheck` + `build` passed with 0 errors.
-- **2026-12-20:** Phase 2–4 complete: implemented GitHub/HN/HF source ingestion with Zod validation and Jaccard/URL deduplication, Gemini→Groq→Workers AI fallback router, 3-pass prompt builders, cliché/6-gram quality gate, internal-link and affiliate helpers, and FLUX/Resvg→sharp WebP hero generator. `npm run test` passed 17/17.
-- **2026-12-20:** Phase 5–6 complete: built `scripts/pipeline.ts` (`--dry-run`, `--mock`, `--type=`), `scripts/publish/indexnow.ts`, `scripts/publish/notify.ts`, `scripts/refresh.ts`, `.github/workflows/{ci-verify,daily-publish,monthly-refresh}.yml`, and `README.md`. `pipeline:dry -- --mock` succeeded (1195 words, 0 clichés, 0.0% 6-gram overlap, 17.6 KB WebP) and all 3 workflow YAML files validated cleanly.
+- **2026-12-20:** Completed Phases 0–6 scaffold, theme, SEO, trust pages, ingestion, AI router, WebP pipeline, and GitHub Actions workflows.
+- **2026-12-20:** Audit fixes: `z.url()` (0 typecheck hints), `x-goog-api-key` header, `cloudflare/wrangler-action@v4`, live browser verification.
+- **2026-12-20:** Deployed live to Cloudflare Pages (`openstacklab` + `openstacklab-images`) via GitHub Actions Run #6 (`50623752442`, `1m 21s`, all green). Fixed `secrets.*` in step `if:`, humanizer truncation, `z.coerce.date()`, `git pull --rebase --autostash`, and `stripStockCliches` newline collapse (`[ \t]{2,}`).
+- **2026-12-20:** Pre-cron polish: sitemap `<lastmod>` + excluded `/search/`, defaulted Gemini to `gemini-3.5-flash-lite`, removed GitHub social icon, updated email to `connectme9542@gmail.com`, guarded placeholder `example.com` affiliates, replaced mobile floating ToC FAB with inline collapsible ToC.

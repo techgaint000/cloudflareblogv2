@@ -72,7 +72,7 @@ describe("LLM fallback router", () => {
     expect(res.text).toBe("from-workers");
   });
 
-  it("uses x-goog-api-key header with gemini-3.8-flash and falls back to gemini-3.5-flash-lite", async () => {
+  it("uses x-goog-api-key header with gemini-3.5-flash-lite and falls back to gemini-3.8-flash", async () => {
     const prevKey = process.env.GEMINI_API_KEY;
     const prevModel = process.env.GEMINI_MODEL;
     const prevFallback = process.env.GEMINI_FALLBACK_MODEL;
@@ -99,13 +99,13 @@ describe("LLM fallback router", () => {
     try {
       const res = await generateWithFallback({ system: "sys", prompt: "hi" });
       expect(res.provider).toBe("gemini");
-      expect(res.model).toBe("gemini-3.5-flash-lite");
+      expect(res.model).toBe("gemini-3.8-flash");
       expect(res.text).toBe("fallback-ok");
       expect(calls).toHaveLength(2);
-      expect(calls[0].url).toContain("models/gemini-3.8-flash:generateContent");
+      expect(calls[0].url).toContain("models/gemini-3.5-flash-lite:generateContent");
       expect(calls[0].url).not.toContain("?key=");
       expect(calls[0].headers["x-goog-api-key"]).toBe("test-secret-key");
-      expect(calls[1].url).toContain("models/gemini-3.5-flash-lite:generateContent");
+      expect(calls[1].url).toContain("models/gemini-3.8-flash:generateContent");
       expect(calls[1].headers["x-goog-api-key"]).toBe("test-secret-key");
     } finally {
       fetchSpy.mockRestore();
@@ -192,14 +192,21 @@ describe("internal links & affiliates", () => {
     {
       id: "hostinger",
       name: "Hostinger KVM",
-      url: "https://example.com/hostinger",
+      url: "https://hostinger.com/ref-live",
       tags: ["self-hosted", "docker"],
       pitch: "VPS hosting",
     },
     {
+      id: "placeholder",
+      name: "Placeholder Host",
+      url: "https://example.com/ref/placeholder",
+      tags: ["self-hosted", "docker"],
+      pitch: "Should never match",
+    },
+    {
       id: "n8n",
       name: "n8n Cloud",
-      url: "https://example.com/n8n",
+      url: "https://n8n.io/ref-live",
       tags: ["automation"],
       pitch: "Workflows",
     },
@@ -216,7 +223,7 @@ describe("internal links & affiliates", () => {
     expect(out.markdown).toContain("/posts/ollama-review/");
   });
 
-  it("matches affiliate providers strictly by tags", () => {
+  it("matches affiliate providers strictly by tags and excludes example.com placeholders", () => {
     const matched = matchAffiliatesByTags(["docker", "self-hosted"], affiliates);
     expect(matched.map(p => p.id)).toEqual(["hostinger"]);
   });

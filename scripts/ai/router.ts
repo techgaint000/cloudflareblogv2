@@ -20,8 +20,8 @@ export interface ProviderCallers {
   workersAi?: (req: LLMRequest) => Promise<string>;
 }
 
-const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
-const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.8-flash";
 const LLM_TIMEOUT_MS = 90_000;
 const LLM_RETRIES = 2;
 

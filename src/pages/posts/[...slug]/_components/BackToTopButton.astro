@@ -259,6 +259,15 @@ const items = withToc ? buildTocTree(headings) : [];
     }
   }
 
+  /* On narrow screens, PostToc renders an inline collapsible <details> block
+     above the article instead of a floating button over body text. */
+  @media (max-width: 79.999rem) {
+    .post-fab:has([data-has-toc]),
+    .toc-popover {
+      display: none !important;
+    }
+  }
+
   /* The side TOC takes over from 80rem while it has room (PostToc.astro). */
   @media (min-width: 80rem) {
     .post-fab:has([data-has-toc]):not([data-side-toc-hidden]) {

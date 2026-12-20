@@ -20,7 +20,38 @@ import {
   inlineTocDeprecation,
   rehypeInlineToc,
 } from "./src/utils/rehypeInlineToc";
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import matter from "gray-matter";
 import config from "./astro-paper.config";
+
+function loadPostLastmodMap(): Map<string, string> {
+  const map = new Map<string, string>();
+  const postsDir = resolve(process.cwd(), "src/content/posts");
+  try {
+    for (const file of readdirSync(postsDir)) {
+      if (!file.endsWith(".md") && !file.endsWith(".mdx")) continue;
+      if (file.startsWith("_")) continue;
+      const { data } = matter(readFileSync(resolve(postsDir, file), "utf8"));
+      if (data.draft) continue;
+      const slug =
+        typeof data.slug === "string"
+          ? data.slug
+          : file.replace(/\.(md|mdx)$/i, "");
+      const rawDate = data.modDatetime ?? data.pubDatetime;
+      if (!rawDate) continue;
+      const parsed = new Date(rawDate);
+      if (!Number.isNaN(parsed.getTime())) {
+        map.set(`/posts/${slug}/`, parsed.toISOString());
+      }
+    }
+  } catch {
+    // Keep sitemap build resilient if content dir is empty.
+  }
+  return map;
+}
+
+const postLastmodMap = loadPostLastmodMap();
 
 export default defineConfig({
   output: "static",
@@ -28,8 +59,23 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: page =>
-        config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
+      filter: page => {
+        if (/\/search\/?$/.test(page)) return false;
+        if (config.features?.showArchives === false && /\/archives\/?$/.test(page)) {
+          return false;
+        }
+        return true;
+      },
+      serialize: item => {
+        try {
+          const pathname = new URL(item.url).pathname;
+          const lastmod = postLastmodMap.get(pathname);
+          if (lastmod) item.lastmod = lastmod;
+        } catch {
+          // Ignore invalid URL formatting.
+        }
+        return item;
+      },
     }),
     inlineTocDeprecation(),
   ],

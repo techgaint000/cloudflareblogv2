@@ -7,6 +7,20 @@ type Props = {
 };
 
 const { name, url, pitch, badge = "Recommended Host / Tool" } = Astro.props;
+
+let isPlaceholder = true;
+try {
+  const parsed = new URL(url);
+  const host = parsed.hostname.toLowerCase();
+  isPlaceholder =
+    parsed.protocol !== "https:" ||
+    host === "example.com" ||
+    host.endsWith(".example.com") ||
+    host.endsWith(".example");
+} catch {
+  isPlaceholder = true;
+}
+if (isPlaceholder) return;
 ---
 
 <aside

@@ -15,21 +15,31 @@ const items = buildTocTree(headings);
 
 {
   hasToc(headings) && (
-    <aside class="toc-side" data-pagefind-ignore>
-      <a href="#article" class="toc-skip">
-        {t.a11y.skipTableOfContents}
-      </a>
-      <nav aria-labelledby="toc-side-label" data-toc-nav>
-        <h2 id="toc-side-label" class="toc-label">
+    <>
+      <details class="toc-mobile border-border bg-surface mb-6 rounded-xl border p-4 xl:hidden" data-pagefind-ignore>
+        <summary class="cursor-pointer text-sm font-bold tracking-wide uppercase">
           {label}
-        </h2>
-        <TocList items={items} />
-        <button type="button" class="toc-back-to-top" data-back-to-top>
-          <IconArrowNarrowUp class="size-4" aria-hidden="true" />
-          {t.post.backToTop}
-        </button>
-      </nav>
-    </aside>
+        </summary>
+        <nav aria-label={label} class="mt-3 text-sm" data-toc-nav>
+          <TocList items={items} />
+        </nav>
+      </details>
+      <aside class="toc-side" data-pagefind-ignore>
+        <a href="#article" class="toc-skip">
+          {t.a11y.skipTableOfContents}
+        </a>
+        <nav aria-labelledby="toc-side-label" data-toc-nav>
+          <h2 id="toc-side-label" class="toc-label">
+            {label}
+          </h2>
+          <TocList items={items} />
+          <button type="button" class="toc-back-to-top" data-back-to-top>
+            <IconArrowNarrowUp class="size-4" aria-hidden="true" />
+            {t.post.backToTop}
+          </button>
+        </nav>
+      </aside>
+    </>
   )
 }
 
@@ -176,6 +186,29 @@ const items = buildTocTree(headings);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+  }
+
+  /* ---- inline mobile TOC (< 80rem) ---- */
+  .toc-mobile ol {
+    list-style: none;
+    margin: 0;
+    padding-inline-start: 1rem;
+  }
+  .toc-mobile li {
+    margin-block: 0.35rem;
+  }
+  .toc-mobile a {
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .toc-mobile a:hover,
+  .toc-mobile a[aria-current="true"] {
+    color: var(--color-accent);
+    text-decoration: underline dashed;
+    text-underline-offset: 4px;
+  }
+  .toc-mobile > summary::marker {
+    color: var(--color-accent);
   }
 
   /* ---- side TOC (hidden below 80rem) ---- */

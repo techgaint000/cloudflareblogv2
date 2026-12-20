@@ -90,11 +90,30 @@ const { Content, headings } = await render(post);
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
 
 const lowerTags = new Set(tags.map(t => t.toLowerCase()));
+const isLiveAffiliateUrl = (rawUrl: string): boolean => {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.toLowerCase();
+    return (
+      parsed.protocol === "https:" &&
+      host !== "example.com" &&
+      !host.endsWith(".example.com") &&
+      !host.endsWith(".example")
+    );
+  } catch {
+    return false;
+  }
+};
 const matchedAffiliates = hasAffiliates
   ? affiliatesConfig.providers
-      .filter(p => p.tags.some(t => lowerTags.has(t.toLowerCase())))
+      .filter(
+        p =>
+          isLiveAffiliateUrl(p.url) &&
+          p.tags.some(t => lowerTags.has(t.toLowerCase()))
+      )
       .slice(0, 2)
   : [];
+const showDisclosure = hasAffiliates && matchedAffiliates.length > 0;
 
 let ogImageUrl: string | undefined = heroImage;
 
@@ -168,7 +187,7 @@ const ogImage = ogImageUrl
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
 
-    {hasAffiliates && <DisclosureBanner />}
+    {showDisclosure && <DisclosureBanner />}
 
     {
       heroImage && (

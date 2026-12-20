@@ -34,13 +34,8 @@ export default defineAstroPaperConfig({
   },
   socials: [
     {
-      name: "github",
-      url: "https://github.com/openstacklab",
-      linkTitle: `${brand.siteName} on GitHub`,
-    },
-    {
       name: "mail",
-      url: "mailto:hello@openstacklab.example",
+      url: "mailto:connectme9542@gmail.com",
       linkTitle: `Email ${brand.siteName}`,
     },
   ],
