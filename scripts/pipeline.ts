@@ -258,6 +258,19 @@ For solo developers, homelab builders, and privacy-sensitive small teams, deploy
   return { outline, body: sections.join("\n\n") };
 }
 
+function extractJsonObject(raw: string): string {
+  const stripped = raw
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  const start = stripped.indexOf("{");
+  const end = stripped.lastIndexOf("}");
+  if (start !== -1 && end > start) {
+    return stripped.slice(start, end + 1);
+  }
+  return stripped;
+}
+
 async function runPipeline(): Promise<void> {
   const startedAt = Date.now();
   const { dryRun, mock, explicitType } = parseArgs(process.argv.slice(2));
@@ -307,9 +320,7 @@ async function runPipeline(): Promise<void> {
     });
     providerUsed = outlineRes.provider;
 
-    const cleanedJson = outlineRes.text
-      .replace(/^```(?:json)?\s*/i, "")
-      .replace(/\s*```$/i, "");
+    const cleanedJson = extractJsonObject(outlineRes.text);
     outline = OutlineSchema.parse(JSON.parse(cleanedJson));
 
     const draftPrompt = buildDraftPrompt(
@@ -396,8 +407,8 @@ async function runPipeline(): Promise<void> {
       : {}),
   });
 
-  // 6. Pre-publish quality gate
-  const gate = runQualityGate({
+  // 6. Pre-publish quality gate (with 1 automatic repair pass when using live LLMs)
+  let gate = runQualityGate({
     frontmatter,
     markdownBody: bodyMarkdown,
     sourceText: candidate.sourceText,
@@ -405,6 +416,30 @@ async function runPipeline(): Promise<void> {
     existingSlugs: index.map(e => e.slug),
     heroExists: existsSync(hero.filePath),
   });
+
+  if (!gate.passed && !mock) {
+    console.warn("[pipeline] Initial quality gate failed, attempting 1 repair pass:", gate.errors);
+    const repairRes = await generateWithFallback({
+      system: [
+        "You are a technical editor repairing a Markdown blog post to pass strict QA.",
+        "Fix every reported issue below while preserving factual accuracy and Markdown structure.",
+        "Keep word count strictly between 1,050 and 1,650 words (expand thin sections with concrete practical details, never fabricate benchmarks).",
+        `Eliminate all banned clichés: ${brand.bannedCliches.join(", ")}.`,
+        "Return ONLY the repaired Markdown body (no commentary, no frontmatter, no H1).",
+      ].join("\n"),
+      prompt: `Issues to fix:\n- ${gate.errors.join("\n- ")}\n\nArticle body:\n${bodyMarkdown}`,
+      temperature: 0.4,
+    });
+    bodyMarkdown = stripStockCliches(repairRes.text);
+    gate = runQualityGate({
+      frontmatter,
+      markdownBody: bodyMarkdown,
+      sourceText: candidate.sourceText,
+      bannedCliches: brand.bannedCliches,
+      existingSlugs: index.map(e => e.slug),
+      heroExists: existsSync(hero.filePath),
+    });
+  }
 
   console.log("[pipeline] Quality gate metrics:", gate.metrics);
   if (!gate.passed) {

@@ -22,6 +22,8 @@ export interface ProviderCallers {
 
 const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 const DEFAULT_GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const LLM_TIMEOUT_MS = 90_000;
+const LLM_RETRIES = 2;
 
 async function callGeminiModel(
   req: LLMRequest,
@@ -34,6 +36,8 @@ async function callGeminiModel(
     candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
   }>(url, {
     method: "POST",
+    timeoutMs: LLM_TIMEOUT_MS,
+    retries: LLM_RETRIES,
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey,
@@ -43,7 +47,7 @@ async function callGeminiModel(
       contents: [{ role: "user", parts: [{ text: req.prompt }] }],
       generationConfig: {
         temperature: req.temperature ?? 0.5,
-        maxOutputTokens: req.maxTokens ?? 4096,
+        maxOutputTokens: req.maxTokens ?? 6144,
         ...(req.jsonMode ? { responseMimeType: "application/json" } : {}),
       },
     }),
@@ -64,6 +68,10 @@ async function callGemini(req: LLMRequest): Promise<{ text: string; model: strin
   try {
     return await callGeminiModel(req, primary, apiKey);
   } catch (primaryErr) {
+    console.warn(
+      `[router] Gemini primary (${primary}) failed:`,
+      primaryErr instanceof Error ? primaryErr.message : primaryErr
+    );
     if (fallback === primary) throw primaryErr;
     return await callGeminiModel(req, fallback, apiKey);
   }
@@ -79,6 +87,8 @@ async function callGroq(req: LLMRequest): Promise<{ text: string; model: string 
     choices?: Array<{ message?: { content?: string } }>;
   }>(url, {
     method: "POST",
+    timeoutMs: LLM_TIMEOUT_MS,
+    retries: LLM_RETRIES,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
@@ -118,6 +128,8 @@ async function callWorkersAi(
     success?: boolean;
   }>(url, {
     method: "POST",
+    timeoutMs: LLM_TIMEOUT_MS,
+    retries: LLM_RETRIES,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiToken}`,
@@ -127,7 +139,7 @@ async function callWorkersAi(
         { role: "system", content: req.system },
         { role: "user", content: req.prompt },
       ],
-      max_tokens: req.maxTokens ?? 3000,
+      max_tokens: req.maxTokens ?? 4096,
       temperature: req.temperature ?? 0.5,
     }),
   });
@@ -191,6 +203,7 @@ export async function generateWithFallback(
       return { text, provider: step.provider, model };
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err);
+      console.warn(`[router] ${step.provider} failed: ${message}`);
       errors.push(`${step.provider}: ${message}`);
     }
   }
