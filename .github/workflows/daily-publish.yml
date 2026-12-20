@@ -100,7 +100,7 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://openstacklab.pages.dev' }}
           IMAGE_CDN_URL: ${{ vars.IMAGE_CDN_URL || secrets.IMAGE_CDN_URL || 'https://openstacklab-images.pages.dev' }}
-          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION || '' }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION || secrets.PUBLIC_GOOGLE_SITE_VERIFICATION || '' }}
           PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN || '' }}
           PUBLIC_CONTACT_FORM_URL: ${{ vars.PUBLIC_CONTACT_FORM_URL || '' }}
         run: npm run typecheck && npm run build
