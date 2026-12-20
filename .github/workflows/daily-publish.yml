@@ -43,13 +43,29 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Write IndexNow verification file
-        if: ${{ env.INDEXNOW_KEY != '' }}
+      - name: Detect configured optional secrets
+        id: creds
         env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
-          mkdir -p public
-          printf '%s' "$INDEXNOW_KEY" > "public/${INDEXNOW_KEY}.txt"
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then
+            echo "has_cf=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_cf=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$WEBHOOK_URL" ]; then
+            echo "has_webhook=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_webhook=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -n "$INDEXNOW_KEY" ]; then
+            mkdir -p public
+            printf '%s' "$INDEXNOW_KEY" > "public/${INDEXNOW_KEY}.txt"
+            echo "Wrote public/${INDEXNOW_KEY}.txt"
+          fi
 
       - name: Run content & WebP hero pipeline
         env:
@@ -87,7 +103,7 @@ jobs:
         run: mkdir -p media
 
       - name: Deploy media/ to Cloudflare Pages (Images CDN)
-        if: ${{ inputs.dry_run != true && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        if: ${{ inputs.dry_run != true && steps.creds.outputs.has_cf == 'true' }}
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -95,7 +111,7 @@ jobs:
           command: pages deploy media --project-name=${{ vars.CF_IMAGES_PROJECT || secrets.CF_IMAGES_PROJECT || 'openstacklab-images' }} --branch=main
 
       - name: Deploy dist/ to Cloudflare Pages (Static Blog)
-        if: ${{ inputs.dry_run != true && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        if: ${{ inputs.dry_run != true && steps.creds.outputs.has_cf == 'true' }}
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -117,7 +133,7 @@ jobs:
           fi
 
       - name: Alert webhook on workflow failure
-        if: failure() && secrets.WEBHOOK_URL != ''
+        if: ${{ failure() && steps.creds.outputs.has_webhook == 'true' }}
         env:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
