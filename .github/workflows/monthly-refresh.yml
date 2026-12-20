@@ -44,6 +44,6 @@ jobs:
             echo "No stale posts updated."
           else
             git commit -m "chore(blog): refresh stale post timestamps"
-            git pull --rebase
+            git pull --rebase --autostash
             git push
           fi
