@@ -122,11 +122,13 @@ describe("LLM fallback router", () => {
 describe("quality gate & humanizer", () => {
   const banned = ["delve", "game-changer", "in conclusion", "comprehensive guide"];
 
-  it("strips stock AI clichés deterministically", () => {
+  it("strips stock AI clichés deterministically without collapsing Markdown newlines", () => {
     const dirty =
-      "In today's fast-paced world, let's delve into this game-changer. In conclusion, it helps.";
+      "## Summary\n\nIn today's fast-paced world, let's delve into this game-changer.\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\nIn conclusion, it helps.";
     const clean = stripStockCliches(dirty);
     expect(findBannedCliches(clean, banned)).toHaveLength(0);
+    expect(clean).toContain("## Summary\n\n");
+    expect(clean).toContain("| A | B |\n| --- | --- |\n| 1 | 2 |");
   });
 
   it("passes valid review posts", () => {

@@ -106,7 +106,7 @@ export function stripStockCliches(text: string): string {
     .replace(/\belevate your workflow\b/gi, "speed up your workflow")
     .replace(/\bunlock the power of\b/gi, "use")
     .replace(/\bever-evolving landscape\b/gi, "changing ecosystem")
-    .replace(/\s{2,}/g, " ")
+    .replace(/[ \t]{2,}/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 }
