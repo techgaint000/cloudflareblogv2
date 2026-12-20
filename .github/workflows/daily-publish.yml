@@ -1,0 +1,136 @@
+name: Daily Publish Pipeline
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      post_type:
+        description: "Optional template override (review, comparison, alternatives, guide)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Run in dry-run mode (skip deploy & commit)"
+        type: boolean
+        required: false
+        default: false
+      mock_mode:
+        description: "Run offline mock mode (no LLM/API calls)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write IndexNow verification file
+        if: ${{ env.INDEXNOW_KEY != '' }}
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          mkdir -p public
+          printf '%s' "$INDEXNOW_KEY" > "public/${INDEXNOW_KEY}.txt"
+
+      - name: Run content & WebP hero pipeline
+        env:
+          SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://openstacklab.pages.dev' }}
+          IMAGE_CDN_URL: ${{ vars.IMAGE_CDN_URL || secrets.IMAGE_CDN_URL || 'https://openstacklab-images.pages.dev' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL || 'gemini-3.5-flash-lite' }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL || 'llama-3.3-70b-versatile' }}
+          WORKERS_AI_TEXT_MODEL: ${{ vars.WORKERS_AI_TEXT_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast' }}
+          WORKERS_AI_IMAGE_MODEL: ${{ vars.WORKERS_AI_IMAGE_MODEL || '@cf/black-forest-labs/flux-1-schnell' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ "${{ inputs.mock_mode }}" = "true" ]; then ARGS="$ARGS --mock"; fi
+          if [ -n "${{ inputs.post_type }}" ]; then ARGS="$ARGS --type=${{ inputs.post_type }}"; fi
+          npx tsx scripts/pipeline.ts $ARGS
+
+      - name: Typecheck & build static Astro site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || secrets.SITE_URL || 'https://openstacklab.pages.dev' }}
+          IMAGE_CDN_URL: ${{ vars.IMAGE_CDN_URL || secrets.IMAGE_CDN_URL || 'https://openstacklab-images.pages.dev' }}
+          PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION || '' }}
+          PUBLIC_CF_WEB_ANALYTICS_TOKEN: ${{ vars.PUBLIC_CF_WEB_ANALYTICS_TOKEN || '' }}
+          PUBLIC_CONTACT_FORM_URL: ${{ vars.PUBLIC_CONTACT_FORM_URL || '' }}
+        run: npm run typecheck && npm run build
+
+      - name: Ensure media directory exists
+        run: mkdir -p media
+
+      - name: Deploy media/ to Cloudflare Pages (Images CDN)
+        if: ${{ inputs.dry_run != true && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy media --project-name=${{ vars.CF_IMAGES_PROJECT || secrets.CF_IMAGES_PROJECT || 'openstacklab-images' }} --branch=main
+
+      - name: Deploy dist/ to Cloudflare Pages (Static Blog)
+        if: ${{ inputs.dry_run != true && secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CF_BLOG_PROJECT || secrets.CF_BLOG_PROJECT || 'openstacklab' }} --branch=main
+
+      - name: Commit new post, index, and WebP hero back to repo
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/posts data/posts-index.json media public
+          if git diff --cached --quiet; then
+            echo "No content changes to commit."
+          else
+            git commit -m "chore(blog): publish daily post [skip ci]"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Alert webhook on workflow failure
+        if: failure() && secrets.WEBHOOK_URL != ''
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node -e '
+            const url = process.env.WEBHOOK_URL;
+            const msg = `🚨 Daily Publish Failed\nRun: ${process.env.RUN_URL}`;
+            if (url.includes("api.telegram.org")) {
+              const u = new URL(url);
+              const chat_id = u.searchParams.get("chat_id");
+              u.searchParams.delete("chat_id");
+              fetch(u, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ chat_id, text: msg }) });
+            } else {
+              fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ content: msg }) });
+            }
+          '

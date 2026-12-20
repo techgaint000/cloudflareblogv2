@@ -1,0 +1,63 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const updated = "December 20, 2026";
+---
+
+<Layout
+  title={`Privacy Policy | ${config.site.title}`}
+  description={`Privacy practices, cookies, analytics, and third-party advertising disclosures for ${config.site.title}.`}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Privacy Policy" class="app-prose">
+    <p><em>Last updated: {updated}</em></p>
+
+    <p>
+      {config.site.title} is a static publication designed to collect as little
+      data as possible. We do not offer user accounts, logins, or on-site
+      comment databases.
+    </p>
+
+    <h2>Analytics</h2>
+    <p>
+      When enabled, we use privacy-first, cookieless Cloudflare Web Analytics to
+      measure aggregate page views, referrers, and Core Web Vitals. It does not
+      use cookies or track individual visitors across websites.
+    </p>
+
+    <h2>Local Storage &amp; Preferences</h2>
+    <p>
+      Your light/dark theme choice is stored solely in your browser's{" "}
+      <code>localStorage</code> and is never transmitted to our servers.
+    </p>
+
+    <h2>Affiliate Links &amp; Third-Party Sites</h2>
+    <p>
+      Posts may contain external links to GitHub, Hugging Face, documentation
+      sites, and affiliate partners. Clicking those links takes you to
+      third-party domains governed by their own privacy policies. Affiliate
+      partners may set a referral cookie to attribute qualifying purchases.
+    </p>
+
+    <h2>Advertising</h2>
+    <p>
+      If third-party advertising (such as Google AdSense) is enabled in the
+      future, advertising vendors may use cookies to serve ads based on prior
+      visits. You can manage ad personalization settings directly in your
+      browser or Google Ad Settings.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about this policy can be sent through our{" "}
+      <a href="/contact/">Contact page</a>.
+    </p>
+  </Main>
+  <Footer />
+</Layout>

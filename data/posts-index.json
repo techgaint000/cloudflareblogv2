@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "ollama-review-local-llm-8gb-vram",
+    "title": "Ollama Review: Local LLM Serving Made Practical on 8GB VRAM",
+    "postType": "review",
+    "tags": [
+      "local-llm",
+      "self-hosted",
+      "docker",
+      "open-source"
+    ],
+    "canonicalSource": "https://github.com/ollama/ollama",
+    "pubDatetime": "2026-12-20T06:00:00Z",
+    "summary": "Hands-on review of Ollama for self-hosted and local LLM inference, covering CLI workflows, Docker deployment, hardware needs, and trade-offs."
+  }
+]

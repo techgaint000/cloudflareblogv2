@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SourceCitationBox from "@/components/SourceCitationBox.astro";
+import AuthorCard from "@/components/AuthorCard.astro";
+
+type Props = {
+  post: CollectionEntry<"posts">;
+};
+
+const { post } = Astro.props;
+---
+
+{post.data.sourceUrls?.length > 0 && (
+  <SourceCitationBox sourceUrls={post.data.sourceUrls} />
+)}
+<AuthorCard author={post.data.author} />

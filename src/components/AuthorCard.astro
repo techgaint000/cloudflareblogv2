@@ -1,0 +1,42 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
+import brand from "../../config/brand.json";
+
+type Props = {
+  author?: string;
+};
+
+const { author = brand.author.name } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const initials = author
+  .split(/\s+/)
+  .map(part => part[0] ?? "")
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+<section
+  aria-label="About the author"
+  class="border-border bg-surface mt-6 flex items-center gap-4 rounded-xl border p-4"
+>
+  <div
+    aria-hidden="true"
+    class="bg-accent text-accent-foreground flex size-11 shrink-0 items-center justify-center rounded-full font-mono text-sm font-bold"
+  >
+    {initials}
+  </div>
+  <div class="min-w-0">
+    <p class="text-sm font-bold">{author}</p>
+    <p class="text-muted-foreground text-xs leading-relaxed">
+      {brand.author.bio}{" "}
+      <a
+        href={getRelativeLocaleUrl(locale, "editorial-policy")}
+        class="text-accent underline decoration-dashed underline-offset-4 hover:decoration-solid"
+      >
+        Editorial policy
+      </a>
+    </p>
+  </div>
+</section>

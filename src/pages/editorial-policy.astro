@@ -1,0 +1,61 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+---
+
+<Layout
+  title={`Editorial Policy | ${config.site.title}`}
+  description={`Source verification, accuracy standards, and update procedures for ${config.site.title}.`}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Editorial Policy" class="app-prose">
+    <p>
+      Our goal is to publish accurate, scannable, engineering-focused guidance on
+      open-source, self-hosted, and local AI software without hype or filler.
+    </p>
+
+    <h2>Source Grounding</h2>
+    <p>
+      Every article pulls facts directly from primary public records: GitHub
+      repositories (stars, license, primary language, README, latest releases),
+      Hacker News <code>Show HN</code> threads, and Hugging Face model cards.
+      Each post concludes with a <strong>Sources &amp; Verification</strong> box
+      linking back to the exact upstream references.
+    </p>
+
+    <h2>Quality Gates</h2>
+    <ul>
+      <li>
+        <strong>No fabricated benchmarks:</strong> Performance figures, VRAM
+        requirements, and pricing are stated only when backed by cited sources.
+      </li>
+      <li>
+        <strong>Original synthesis:</strong> Every draft passes an automated
+        6-gram overlap check against upstream READMEs to prevent verbatim
+        copying.
+      </li>
+      <li>
+        <strong>Clarity &amp; structure:</strong> Stock marketing clichés are
+        flagged and stripped in favor of concise, practical engineering prose.
+      </li>
+      <li>
+        <strong>Schema validation:</strong> Frontmatter, word-count bounds,
+        internal links, and hero image assets are validated before every build.
+      </li>
+    </ul>
+
+    <h2>Updates &amp; Maintenance</h2>
+    <p>
+      Because self-hosted projects evolve quickly, articles older than 180 days
+      are flagged by our monthly maintenance job to refresh repository star
+      counts, release tags, and modified dates. If you notice an error sooner,
+      let us know on our <a href="/contact/">Contact page</a>.
+    </p>
+  </Main>
+  <Footer />
+</Layout>

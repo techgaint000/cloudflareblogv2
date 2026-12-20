@@ -1,0 +1,4 @@
+Read @AGENTS.md, @docs/PRD.md, @docs/ARCHITECTURE.md, @docs/DESIGN.md, @docs/PLAN.md, and @docs/MEMORY.md.
+Execute docs/PLAN.md autonomously from Phase 0 through Phase 6 without stopping between phases unless blocked by missing credentials.
+For every phase: inspect first, implement cleanly, run all required verification commands until they exit 0, and update docs/MEMORY.md and docs/PLAN.md before moving to the next phase.
+Use `--mock` mode for local end-to-end pipeline verification so all tests pass without live API keys.

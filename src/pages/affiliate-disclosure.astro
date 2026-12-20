@@ -1,0 +1,52 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+---
+
+<Layout
+  title={`Affiliate Disclosure | ${config.site.title}`}
+  description={`How affiliate links and recommendations work on ${config.site.title}.`}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Affiliate Disclosure" class="app-prose">
+    <p>
+      {config.site.title} participates in affiliate marketing programs for cloud
+      hosting, VPS infrastructure, and developer automation tools that fit our
+      self-hosting and local AI topics.
+    </p>
+
+    <h2>How Affiliate Links Work</h2>
+    <p>
+      When you click a marked affiliate link and purchase a plan or service, we
+      may receive a small referral commission at <strong>no extra cost to you</strong>.
+      Every outbound affiliate link carries the HTML attribute{" "}
+      <code>rel="sponsored noopener noreferrer"</code>.
+    </p>
+
+    <h2>Editorial Independence</h2>
+    <ul>
+      <li>
+        A disclosure banner appears automatically at the top of any article
+        containing affiliate links.
+      </li>
+      <li>
+        Tool selection, pros, cons, and ratings are driven by primary repository
+        documentation and community feedback—never by affiliate payout rates.
+      </li>
+      <li>
+        We prioritize free, open-source self-hosted options first and only
+        surface managed or VPS affiliates as optional infrastructure choices.
+      </li>
+    </ul>
+
+    <p>
+      Questions? Please reach out via our <a href="/contact/">Contact page</a>.
+    </p>
+  </Main>
+  <Footer />
+</Layout>

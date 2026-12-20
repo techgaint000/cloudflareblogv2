@@ -1,0 +1,38 @@
+{
+  "siteName": "OpenStackLab",
+  "tagline": "Practical Reviews & Self-Hosting Guides for Open-Source and Local AI",
+  "author": {
+    "name": "Editorial Desk",
+    "bio": "Hands-on coverage of self-hosted tools, open-source software, and local AI workflows."
+  },
+  "tone": [
+    "Direct, practical, engineer-to-engineer",
+    "Lead with concrete specs, resource usage, and trade-offs",
+    "Short paragraphs (2-3 sentences max) and scannable bullet lists",
+    "Honest about limitations and edge cases"
+  ],
+  "bannedCliches": [
+    "delve",
+    "tapestry",
+    "in today's fast-paced world",
+    "game-changer",
+    "revolutionize",
+    "unlock the power",
+    "comprehensive guide",
+    "in conclusion",
+    "it is worth noting",
+    "seamless integration",
+    "elevate your workflow",
+    "bustling",
+    "ever-evolving landscape"
+  ],
+  "targetTopics": [
+    "self-hosted",
+    "local-llm",
+    "open-source",
+    "docker",
+    "ai-agents",
+    "homelab",
+    "privacy-tools"
+  ]
+}

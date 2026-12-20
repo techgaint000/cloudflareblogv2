@@ -1,0 +1,108 @@
+---
+import { PUBLIC_CONTACT_FORM_URL } from "astro:env/client";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+const formUrl = PUBLIC_CONTACT_FORM_URL;
+---
+
+<Layout
+  title={`Contact | ${config.site.title}`}
+  description={`Get in touch with ${config.site.title} for corrections, open-source project submissions, or partnership inquiries.`}
+>
+  <Header />
+  <Breadcrumb />
+  <Main pageTitle="Contact" class="app-prose">
+    <p>
+      Spotted an outdated command, license change, or factual error? Want us to
+      review a self-hosted or local AI project? Send us a note below.
+    </p>
+
+    {
+      formUrl ? (
+        <form
+          action={formUrl}
+          method="POST"
+          class="not-prose border-border bg-surface my-6 space-y-4 rounded-xl border p-6"
+        >
+          <input
+            type="hidden"
+            name="_subject"
+            value={`[${config.site.title}] New contact message`}
+          />
+          <input type="text" name="_honey" class="hidden" tabindex="-1" />
+          <div>
+            <label for="name" class="mb-1 block text-sm font-semibold">
+              Name
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              class="border-border bg-background focus:border-accent w-full rounded-lg border px-3 py-2 text-sm outline-none"
+            />
+          </div>
+          <div>
+            <label for="email" class="mb-1 block text-sm font-semibold">
+              Email
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class="border-border bg-background focus:border-accent w-full rounded-lg border px-3 py-2 text-sm outline-none"
+            />
+          </div>
+          <div>
+            <label for="message" class="mb-1 block text-sm font-semibold">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows={5}
+              required
+              class="border-border bg-background focus:border-accent w-full rounded-lg border px-3 py-2 text-sm outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="bg-accent text-accent-foreground rounded-lg px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90"
+          >
+            Send message
+          </button>
+        </form>
+      ) : (
+        <div class="not-prose border-border bg-surface my-6 rounded-xl border p-5">
+          <p class="text-sm font-semibold">Direct Email</p>
+          <p class="text-muted-foreground mt-1 text-sm">
+            Reach the editorial desk directly at{" "}
+            <a
+              href="mailto:hello@openstacklab.example"
+              class="text-accent underline decoration-dashed underline-offset-4 hover:decoration-solid"
+            >
+              hello@openstacklab.example
+            </a>
+            .
+          </p>
+        </div>
+      )
+    }
+
+    <h2>Corrections &amp; Updates</h2>
+    <p>
+      Open-source software moves fast. When reporting a correction, please
+      include the article URL and a link to the relevant GitHub commit, release
+      note, or documentation page so we can verify and update the post promptly.
+    </p>
+  </Main>
+  <Footer />
+</Layout>

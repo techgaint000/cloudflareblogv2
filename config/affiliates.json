@@ -1,0 +1,62 @@
+{
+  "providers": [
+    {
+      "id": "hostinger-vps",
+      "name": "Hostinger KVM VPS",
+      "url": "https://example.com/ref/hostinger",
+      "tags": [
+        "self-hosted",
+        "docker",
+        "vps",
+        "linux"
+      ],
+      "pitch": "Budget-friendly KVM VPS with one-click Docker templates."
+    },
+    {
+      "id": "digitalocean",
+      "name": "DigitalOcean Droplets",
+      "url": "https://example.com/ref/digitalocean",
+      "tags": [
+        "self-hosted",
+        "cloud",
+        "vps",
+        "devops"
+      ],
+      "pitch": "Predictable developer-focused cloud droplets for production self-hosting."
+    },
+    {
+      "id": "vultr",
+      "name": "Vultr Cloud Compute",
+      "url": "https://example.com/ref/vultr",
+      "tags": [
+        "self-hosted",
+        "vps",
+        "homelab",
+        "gpu"
+      ],
+      "pitch": "Global cloud compute and GPU instances for self-hosted apps and inference."
+    },
+    {
+      "id": "n8n-cloud",
+      "name": "n8n Cloud",
+      "url": "https://example.com/ref/n8n",
+      "tags": [
+        "automation",
+        "ai-agents",
+        "workflows"
+      ],
+      "pitch": "Managed hosting for n8n workflows if you want zero server maintenance."
+    },
+    {
+      "id": "make",
+      "name": "Make.com",
+      "url": "https://example.com/ref/make",
+      "tags": [
+        "automation",
+        "workflows",
+        "no-code"
+      ],
+      "pitch": "Visual workflow automation platform for connecting APIs and AI pipelines."
+    }
+  ]
+}

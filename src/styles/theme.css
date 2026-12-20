@@ -1,0 +1,54 @@
+/* Register design tokens for Tailwind v4 (from docs/DESIGN.md) */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-pro: var(--pro);
+  --color-con: var(--con);
+  --font-app: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* Light theme values */
+:root,
+[data-theme="light"] {
+  --bg: #fafbfd;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --accent: #0f766e;
+  --accent-foreground: #ffffff;
+  --pro: #15803d;
+  --con: #b91c1c;
+
+  /* AstroPaper mapped aliases */
+  --background: var(--bg);
+  --foreground: var(--text-primary);
+  --muted: #f1f5f9;
+  --muted-foreground: var(--text-muted);
+}
+
+/* Dark theme values */
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --border: #30363d;
+  --text-primary: #e6edf3;
+  --text-muted: #8b949e;
+  --accent: #2dd4bf;
+  --accent-foreground: #0d1117;
+  --pro: #4ade80;
+  --con: #f87171;
+
+  /* AstroPaper mapped aliases */
+  --background: var(--bg);
+  --foreground: var(--text-primary);
+  --muted: #21262d;
+  --muted-foreground: var(--text-muted);
+}

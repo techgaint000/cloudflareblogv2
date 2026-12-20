@@ -1,0 +1,25 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import config from "@/config";
+
+const locale = Astro.currentLocale ?? config.site.lang;
+---
+
+<aside
+  role="note"
+  aria-label="Affiliate disclosure"
+  class="border-border bg-surface text-muted-foreground my-4 rounded-lg border px-4 py-2.5 text-sm"
+>
+  <span>
+    <strong>Disclosure:</strong> This article may include affiliate links. If you
+    purchase through them, we may earn a small commission at no extra cost to you.
+    See our{" "}
+    <a
+      href={getRelativeLocaleUrl(locale, "affiliate-disclosure")}
+      class="text-accent underline decoration-dashed underline-offset-4 hover:decoration-solid"
+    >
+      affiliate disclosure
+    </a>{" "}
+    for details.
+  </span>
+</aside>
