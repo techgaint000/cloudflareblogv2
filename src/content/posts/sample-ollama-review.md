@@ -12,6 +12,8 @@ tags:
   - self-hosted
   - docker
   - open-source
+heroImage: "https://openstacklab-images.pages.dev/2026/12/ollama-review-local-llm-8gb-vram.webp"
+heroAlt: "Editorial dark-mode cover card for Ollama Review"
 sourceUrls:
   - "https://github.com/ollama/ollama"
 hasAffiliates: true
