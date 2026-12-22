@@ -1,5 +1,19 @@
 [
   {
+    "slug": "sparcero-eu-uk-stock-prices-api-review",
+    "title": "Sparcero EU-UK Stock Prices API Review: Free MiFID II Data",
+    "postType": "review",
+    "tags": [
+      "api",
+      "finance",
+      "data",
+      "self-hosted"
+    ],
+    "canonicalSource": "https://sparcero.com/apis/eu-uk-exchanges/",
+    "pubDatetime": "2026-12-22T13:25:35.317Z",
+    "summary": "Technical review of Sparcero, a free API aggregating post-trade stock data for EU and UK markets driven by MiFID II transparency regulations."
+  },
+  {
     "slug": "self-host-nemochonk-nano-95b-docker-guide",
     "title": "Self-Hosting NemoChonk-Nano-95B: Docker Setup & Specs",
     "postType": "guide",
