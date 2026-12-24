@@ -1,5 +1,19 @@
 [
   {
+    "slug": "hn-lab-sentiment-tracker-vs-manual-listening",
+    "title": "HN Lab Sentiment Tracker vs Manual Social Listening",
+    "postType": "comparison",
+    "tags": [
+      "ai",
+      "sentiment-analysis",
+      "hacker-news",
+      "self-hosted"
+    ],
+    "canonicalSource": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+    "pubDatetime": "2026-12-24T13:10:02.551Z",
+    "summary": "Head-to-head comparison of Adrian Krebs' HN Lab Sentiment Tracker versus manual social listening for tracking AI lab models."
+  },
+  {
     "slug": "sparcero-eu-uk-stock-prices-api-review",
     "title": "Sparcero EU-UK Stock Prices API Review: Free MiFID II Data",
     "postType": "review",
