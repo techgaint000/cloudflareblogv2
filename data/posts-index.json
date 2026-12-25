@@ -1,5 +1,19 @@
 [
   {
+    "slug": "best-open-source-alternatives-to-proprietary-llm-engines",
+    "title": "Best Open-Source Alternatives to Proprietary LLM Engines",
+    "postType": "alternatives",
+    "tags": [
+      "self-hosted",
+      "open-source",
+      "ai",
+      "local-llm"
+    ],
+    "canonicalSource": "https://github.com/erfanzar/inferrex",
+    "pubDatetime": "2026-12-25T12:59:13.456Z",
+    "summary": "Compare top open-source LLM engines. Discover Inferrax, built with Rust and Metal, running a 95B MoE model in 23 GiB of VRAM."
+  },
+  {
     "slug": "hn-lab-sentiment-tracker-vs-manual-listening",
     "title": "HN Lab Sentiment Tracker vs Manual Social Listening",
     "postType": "comparison",
