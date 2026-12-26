@@ -1,5 +1,19 @@
 [
   {
+    "slug": "self-hosting-rejigged-lego-ai-guide",
+    "title": "Self-Hosting Rejigged: LEGO Technic AI Generation Guide",
+    "postType": "guide",
+    "tags": [
+      "lego",
+      "ai",
+      "self-hosted",
+      "docker"
+    ],
+    "canonicalSource": "https://rejigged.app/",
+    "pubDatetime": "2026-12-26T12:21:14.907Z",
+    "summary": "Learn how to approach AI-driven physical builds using the concepts behind Rejigged, combining existing LEGO Technic sets with LLM prompts."
+  },
+  {
     "slug": "best-open-source-alternatives-to-proprietary-llm-engines",
     "title": "Best Open-Source Alternatives to Proprietary LLM Engines",
     "postType": "alternatives",
