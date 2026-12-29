@@ -1,5 +1,19 @@
 [
   {
+    "slug": "stem-fission-review",
+    "title": "Stem Fission Review: State-of-the-Art Music Separation",
+    "postType": "review",
+    "tags": [
+      "audio",
+      "ai",
+      "open-source",
+      "self-hosted"
+    ],
+    "canonicalSource": "https://github.com/facebookresearch/stem-fission",
+    "pubDatetime": "2026-12-29T14:29:38.337Z",
+    "summary": "Technical review of Stem Fission, Meta's open-source music source separation model achieving state-of-the-art results on MUSDB18-HQ."
+  },
+  {
     "slug": "self-hosting-rejigged-lego-ai-guide",
     "title": "Self-Hosting Rejigged: LEGO Technic AI Generation Guide",
     "postType": "guide",
