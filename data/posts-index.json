@@ -1,5 +1,19 @@
 [
   {
+    "slug": "kanti-tts-vs-standard-neural-tts-comparison",
+    "title": "Kanti TTS vs Standard Neural TTS: Edge Performance Tested",
+    "postType": "comparison",
+    "tags": [
+      "audio",
+      "ai",
+      "open-source",
+      "self-hosted"
+    ],
+    "canonicalSource": "https://kantiai.com/",
+    "pubDatetime": "2026-12-30T13:36:55.737Z",
+    "summary": "Head-to-head comparison of Kanti TTS and traditional neural text-to-speech engines. Analyzing memory footprint, C99 engine, and specs."
+  },
+  {
     "slug": "stem-fission-review",
     "title": "Stem Fission Review: State-of-the-Art Music Separation",
     "postType": "review",
