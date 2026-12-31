@@ -1,5 +1,19 @@
 [
   {
+    "slug": "best-open-source-alternatives-to-commercial-cloud-desktops",
+    "title": "Best Open-Source Alternatives to Commercial Cloud Desktops",
+    "postType": "alternatives",
+    "tags": [
+      "webassembly",
+      "self-hosted",
+      "retro-computing",
+      "browser"
+    ],
+    "canonicalSource": "https://john-leitch.github.io/win31.html",
+    "pubDatetime": "2026-12-31T13:50:13.938Z",
+    "summary": "Evaluate running Windows 3.1 directly in WebAssembly without VMs. Explore specs, resource usage, and trade-offs for local browser execution."
+  },
+  {
     "slug": "kanti-tts-vs-standard-neural-tts-comparison",
     "title": "Kanti TTS vs Standard Neural TTS: Edge Performance Tested",
     "postType": "comparison",
