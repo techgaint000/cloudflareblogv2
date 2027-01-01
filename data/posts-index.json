@@ -1,5 +1,19 @@
 [
   {
+    "slug": "how-to-self-host-strict-mac-screen-sharing",
+    "title": "How to Self-Host Strict Peer-to-Peer Mac Screen Sharing",
+    "postType": "guide",
+    "tags": [
+      "macos",
+      "tailscale",
+      "networking",
+      "self-hosted"
+    ],
+    "canonicalSource": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+    "pubDatetime": "2027-01-01T14:26:25.166Z",
+    "summary": "Learn how to set up Strict for peer-to-peer Mac screen sharing over Tailscale with hardware-accelerated HEVC and zero-copy GPU decode."
+  },
+  {
     "slug": "best-open-source-alternatives-to-commercial-cloud-desktops",
     "title": "Best Open-Source Alternatives to Commercial Cloud Desktops",
     "postType": "alternatives",
